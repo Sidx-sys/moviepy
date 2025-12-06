@@ -166,10 +166,6 @@ class AudioClip(Clip):
 
         return snd_array
 
-    def max_volume(self, stereo=False, chunksize=50000, logger=None):
-        """Returns the maximum volume level of the clip."""
-        raise NotImplementedError("max_volume is not implemented")
-
     @requires_duration
     @convert_path_to_string("filename")
     def write_audiofile(
