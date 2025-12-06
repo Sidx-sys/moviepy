@@ -168,16 +168,7 @@ class AudioClip(Clip):
 
     def max_volume(self, stereo=False, chunksize=50000, logger=None):
         """Returns the maximum volume level of the clip."""
-        # max volume separated by channels if ``stereo`` and not mono
-        stereo = stereo and self.nchannels > 1
-
-        # zero for each channel
-        maxi = np.zeros(self.nchannels)
-        for chunk in self.iter_chunks(chunksize=chunksize, logger=logger):
-            maxi = np.maximum(maxi, abs(chunk).max(axis=0))
-
-        # if mono returns float, otherwise array of volumes by channel
-        return maxi if stereo else maxi[0]
+        raise NotImplementedError("max_volume is not implemented")
 
     @requires_duration
     @convert_path_to_string("filename")
